@@ -1,38 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
 /* ============================================
-   SINGULARITY PREDICTOR - ENHANCED DESIGN
+   NEO-BRUTALISM THEME
    ============================================ */
 
 :root {
-  /* Colors */
-  --color-bg-primary: #030305;
-  /* Deeper black */
-  --color-bg-secondary: #0a0a12;
-  --color-bg-overlay: rgba(3, 3, 5, 0.94);
-  --color-bg-card: rgba(20, 20, 30, 0.6);
-  /* More transparent for glass */
+  --font-sans: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
 
-  /* Accents */
-  --color-primary: #00f0ff;
-  --color-secondary: #8b5cf6;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+
+  --primary: #ff6b35;
+  --primary-foreground: #ffffff;
+
+  --secondary: #c8ff00;
+  --secondary-foreground: #000000;
+
+  --accent: #7c3aed;
+  --accent-foreground: #ffffff;
+
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #ffffff;
+  --input: #ffffff;
+  --ring: #ff6b35;
+
+  --radius: 0px;
+
+  --shadow: 4px 4px 0px 0px rgba(255, 255, 255, 1);
+  --shadow-sm: 4px 4px 0px 0px rgba(255, 255, 255, 0.5);
+  --shadow-lg: 6px 6px 0px 0px rgba(255, 255, 255, 1);
+  --shadow-xl: 8px 8px 0px 0px rgba(255, 255, 255, 1);
+  --shadow-color: rgba(255, 255, 255, 1);
+
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #0d0d0d;
+  --color-bg-overlay: rgba(0, 0, 0, 0.95);
+  --color-bg-card: #1a1a1a;
+
+  --color-primary: #ff6b35;
+  --color-secondary: #c8ff00;
   --color-tertiary: #ec4899;
-  --color-accent: #22c55e;
+  --color-accent: #7c3aed;
+  --color-accent-cyan: #00f0ff;
   --color-warning: #f97316;
   --color-danger: #ef4444;
 
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
-  --gradient-super: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
-  --gradient-active: linear-gradient(90deg, rgba(0, 240, 255, 0.1), transparent);
+  --gradient-primary: linear-gradient(135deg, #ff6b35 0%, #7c3aed 100%);
+  --gradient-super: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
 
-  /* Text */
   --color-text-primary: #ffffff;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #737373;
 
-  /* Typography */
-  --font-family: 'Space Grotesk', -apple-system, sans-serif;
+  --font-family: var(--font-sans);
 
-  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -40,12 +71,13 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
 
-  /* Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-full: 9999px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
+
+  letter-spacing: 0em;
 }
 
 *,
@@ -59,19 +91,20 @@
 html,
 body,
 #root,
-.app-container {
+.app-container,
+.app-layout {
   height: 100%;
   width: 100%;
-  overflow: hidden; /* Prevent body scroll */
+  overflow: hidden;
 }
 
 body {
   font-family: var(--font-family);
   font-size: 14px;
   color: var(--color-text-primary);
-  background: var(--color-bg-primary);
-  background: radial-gradient(circle at 50% 130%, #1a1b3c 0%, #030305 70%);
+  background: var(--background);
   -webkit-font-smoothing: antialiased;
+  letter-spacing: var(--tracking-normal, 0em);
 }
 
 /* Custom Scrollbar for themed overflows */
@@ -343,75 +376,778 @@ body {
 /* ============================================
    APP LAYOUT
    ============================================ */
-.app-container {
+
+.app-layout {
   display: flex;
   flex-direction: column;
-  height: 100vh; /* Full viewport height */
+  height: 100vh;
+  width: 100%;
   overflow: hidden;
+  background: var(--background);
 }
 
-main {
-  flex-grow: 1;
-  display: flex; /* Use flex to manage graph and control panel */
-  overflow: hidden; /* Ensure content inside main doesn't cause overflow */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: var(--card);
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
 }
 
-/* Specific styles for the graph container */
-.graph-column {
-  flex-grow: 1;
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.app-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.prediction-badges {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--border);
+  background: var(--card);
+}
+
+.badge-agi {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.badge-asi {
+  border-color: var(--secondary);
+  background: var(--secondary);
+}
+
+.badge-singularity {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 4px 4px 0px 0px var(--border);
+}
+
+.badge-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
+}
+
+.badge-agi .badge-label { color: var(--primary-foreground); }
+.badge-asi .badge-label { color: var(--secondary-foreground); }
+.badge-singularity .badge-label { color: var(--accent-foreground); }
+
+.badge-year {
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.badge-agi .badge-year { color: var(--primary-foreground); }
+.badge-asi .badge-year { color: var(--secondary-foreground); }
+.badge-singularity .badge-year { color: var(--accent-foreground); }
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-ghost {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--foreground);
+  background: var(--card);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-ghost:hover {
+  background: var(--foreground);
+  color: var(--background);
+  box-shadow: 4px 4px 0px 0px var(--border);
+  transform: translate(-2px, -2px);
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+}
+
+.graph-area {
+  flex: 1;
+  padding: 1rem;
+  min-height: 0;
+  display: flex;
+}
+
+.params-panel {
+  width: 380px;
+  background: var(--card);
+  border-left: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.2s ease;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 50;
+}
+
+.params-panel.open {
+  transform: translateX(0);
+  box-shadow: -8px 0 0px 0px var(--border);
+}
+
+.params-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+  background: var(--muted);
+}
+
+.params-header h2 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
+}
+
+.btn-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--foreground);
+  background: var(--card);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.btn-close:hover {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+  box-shadow: 4px 4px 0px 0px var(--border);
+  transform: translate(-2px, -2px);
+}
+
+.graph-container {
+  flex: 1;
+  width: 100%;
   position: relative;
   overflow: hidden;
+  background: var(--card);
+  border: 2px solid var(--border);
+  box-shadow: 8px 8px 0px 0px var(--border);
 }
 
-.graph-fullscreen {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.graph-fullscreen svg {
+.graph-container svg {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 50px rgba(0, 240, 255, 0.05));
+  display: block;
+  position: absolute;
+  inset: 0;
 }
 
-/* D3 Graph specific styles (used within SingularityGraph.jsx) */
-.trajectory-path {
-  /* Handled by D3 inline styles */
+.horizons-container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  border: 2px solid var(--border);
+  box-shadow: 8px 8px 0px 0px var(--border);
+  cursor: grab;
 }
-.trajectory-glow {
-  /* Handled by D3 inline styles */
+
+.horizons-container canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
-.trajectory-area {
-  /* Handled by D3 inline styles */
+
+.horizons-container:active {
+  cursor: grabbing;
 }
-.grid line {
-  stroke: rgba(255, 255, 255, 0.03);
+
+/* Structure Tooltip Styles */
+.structure-tooltip {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid var(--border);
+  padding: 1rem;
+  max-width: 300px;
+  z-index: 1000;
+  box-shadow: 4px 4px 0px 0px var(--border);
+  pointer-events: none;
 }
-.tick line { /* D3 axis ticks */
-  stroke-opacity: 0.1 !important;
+
+.tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--muted);
 }
-.domain { /* D3 axis line */
+
+.tooltip-icon {
+  font-size: 1.5rem;
+}
+
+.tooltip-name {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tooltip-description {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--secondary);
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.tooltip-explanation {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* Space Journey Styles */
+.space-journey-container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #000005;
+  border: 2px solid var(--border);
+  box-shadow: 8px 8px 0px 0px var(--border);
+  cursor: grab;
+}
+
+.space-journey-container canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.space-journey-container:active {
+  cursor: grabbing;
+}
+
+.space-tooltip {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid var(--border);
+  padding: 1rem;
+  max-width: 320px;
+  z-index: 1000;
+  box-shadow: 4px 4px 0px 0px var(--border);
+  pointer-events: none;
+}
+
+.space-tooltip .tooltip-stage {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.space-tooltip .tooltip-type {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--muted);
+  display: inline-block;
+}
+
+.space-tooltip .tooltip-name {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.space-tooltip .tooltip-description {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--secondary);
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.space-tooltip .tooltip-explanation {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.stage-indicator {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  z-index: 100;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.stage-indicator .stage-name {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.stage-indicator .stage-desc {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+}
+
+.progress-track {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  right: 30px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 100;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80, #00f0ff, #c8ff00);
+  transition: width 0.1s ease;
+}
+
+.progress-marker {
+  position: absolute;
+  top: -5px;
+  width: 16px;
+  height: 16px;
+  background: var(--background);
+  border: 2px solid var(--muted-foreground);
+  transform: translateX(-50%);
+}
+
+.progress-marker.active {
+  background: currentColor;
+}
+
+.progress-marker span {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  z-index: 100;
+}
+
+.space-labels-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.space-object-label {
+  position: absolute;
+  text-align: center;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.space-object-label .label-name {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px currentColor, 0 2px 4px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+.space-object-label .label-desc {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  margin-top: 0.25rem;
+  white-space: nowrap;
+}
+
+.overlay-svg {
+  pointer-events: none;
+}
+
+.overlay-svg text {
+  user-select: none;
+}
+
+.term-marker {
+  transition: opacity 0.2s ease;
+}
+
+.term-marker circle {
+  transition: all 0.15s ease;
+}
+
+.term-marker:hover circle {
+  r: 14;
+  filter: drop-shadow(0 0 10px rgba(200, 255, 0, 0.5));
+}
+
+.progress-bar {
+  pointer-events: none;
+}
+
+.scene-title {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+  .prediction-badges {
+    display: none;
+  }
+  
+  .params-panel {
+    width: 100%;
+  }
+  
+  .app-header {
+    padding: 0.5rem 1rem;
+  }
+  
+  .app-title {
+    font-size: 1rem;
+  }
+  
+  .graph-area {
+    padding: 0.5rem;
+  }
+  
+  .graph-container {
+    box-shadow: 4px 4px 0px 0px var(--border);
+  }
+}
+
+.control-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  font-family: var(--font-mono);
+}
+
+.control-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--border);
+  background: var(--muted);
+}
+
+.control-tab {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted-foreground);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.control-tab.active {
+  color: var(--foreground);
+  background: var(--card);
+  border-bottom-color: var(--primary);
+}
+
+.control-tab:hover:not(.active) {
+  color: var(--foreground);
+}
+
+.control-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--muted);
+}
+
+.control-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted-foreground);
+}
+
+.reset-btn {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--foreground);
+  background: var(--card);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.reset-btn:hover {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  box-shadow: 3px 3px 0px 0px var(--border);
+  transform: translate(-1px, -1px);
+}
+
+.section {
+  margin-bottom: 1.5rem;
+}
+
+.section-hidden {
   display: none;
 }
 
-/* ============================================
-   OLD/DEPRECATED STYLES - REMOVE OR REFACTOR
-   ============================================ */
-/* Remove old layout styles */
-.main-two-column, .params-column, .scenarios-panel, .info-panel, .predictions-bar, .header-overlay {
-  /* These are now managed by new components and/or Tailwind-like classes */
-  /* If any specific styles are needed, they should be moved to component-specific CSS or utility classes */
+.section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted-foreground);
+  margin-bottom: 0.75rem;
 }
 
-/* Explicitly hide elements that are replaced */
-.predictions-bar, .header-overlay, .main-two-column, .params-panel, .scenarios-panel {
-    display: none;
+.scenarios-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-/* Re-enable display for elements if necessary and apply new styling */
-header {
-    display: flex; /* Re-enable for the new Header component */
+.scenario-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem;
+  background: var(--muted);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.15s;
+}
+
+.scenario-btn:hover {
+  background: var(--card);
+  box-shadow: 4px 4px 0px 0px var(--border);
+  transform: translate(-2px, -2px);
+}
+
+.scenario-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 4px 4px 0px 0px var(--border);
+  transform: translate(-2px, -2px);
+}
+
+.scenario-icon {
+  font-size: 1.25rem;
+}
+
+.scenario-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.scenario-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.scenario-btn.active .scenario-title {
+  color: var(--primary-foreground);
+}
+
+.scenario-desc {
+  font-size: 0.65rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+  font-family: var(--font-sans);
+}
+
+.lever-group {
+  margin-bottom: 1.25rem;
+}
+
+.lever-category {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.lever-list {
+  background: var(--muted);
+  border: 2px solid var(--border);
+  padding: 0.75rem;
+}
+
+.lever-item {
+  margin-bottom: 0.75rem;
+}
+
+.lever-item:last-child {
+  margin-bottom: 0;
+}
+
+.lever-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.lever-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.lever-value {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.slider-track {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.slider-input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.slider-fill {
+  position: absolute;
+  left: 0;
+  height: 4px;
+  background: var(--primary);
+  z-index: 5;
+}
+
+.slider-thumb {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--foreground);
+  border: 2px solid var(--border);
+  z-index: 10;
+  pointer-events: none;
+  transition: transform 0.1s;
+}
+
+.slider-input:active ~ .slider-thumb {
+  transform: scale(1.1);
 }
 
 /* Remove or adapt old D3 related styles that were too specific for App.jsx and not generic */

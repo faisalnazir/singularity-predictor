@@ -17,12 +17,13 @@ export default defineConfig({
         manualChunks: {
           vendor: ['solid-js'],
           d3: ['d3'],
+          three: ['three'],
         },
       },
     },
     chunkSizeWarningLimit: 1000,
   },
   optimizeDeps: {
-    include: ['solid-js', 'd3'],
+    include: ['solid-js', 'd3', 'three'],
   },
 });

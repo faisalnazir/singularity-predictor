@@ -40,12 +40,7 @@ export default function SingularityGraph(props) {
     const width = container.clientWidth;
     const height = container.clientHeight;
 
-    // Responsive margins
-    // We want the graph to be immersive, so we keep margins minimal but functional
-    const isMobile = width < 768;
-    const margin = isMobile
-      ? { top: 60, right: 20, bottom: 40, left: 50 }
-      : { top: 80, right: 40, bottom: 50, left: 60 };
+    const margin = { top: 30, right: 20, bottom: 35, left: 50 };
 
     const innerWidth = Math.max(100, width - margin.left - margin.right);
     const innerHeight = Math.max(100, height - margin.top - margin.bottom);
@@ -97,12 +92,19 @@ export default function SingularityGraph(props) {
     const currentTrajectory = props.trajectory;
     const currentMilestones = props.milestones;
 
-    // Auto-fit: compute dynamic X and Y domains from trajectory
-    const xMin = 2024; // Start just before NOW
-    const xMax = Math.ceil(tl.asiYear + 8); // End a bit after ASI
+    const singularityYear = getSingularityYear(tl.asiYear);
+    const nowYear = 2025.95;
+    
+    const allKeyYears = [nowYear, tl.agiYear, tl.asiYear, singularityYear];
+    const earliestYear = Math.min(...allKeyYears);
+    const latestYear = Math.max(...allKeyYears);
+    
+    const yearPadding = Math.max(3, (latestYear - earliestYear) * 0.1);
+    const xMin = Math.floor(earliestYear - yearPadding);
+    const xMax = Math.ceil(latestYear + yearPadding);
 
     const yValues = currentTrajectory.map(d => d.y);
-    const yMin = 0; // Always start at 0
+    const yMin = 0;
     const yMax = Math.min(1.1, Math.max(...yValues) + 0.1); 
 
     const xScale = d3.scaleLinear()
@@ -155,11 +157,12 @@ export default function SingularityGraph(props) {
         .text(zone.name);
     });
 
-    // Grid lines
     const gridGroup = g.append('g').attr('class', 'grid');
 
-    // X grid
-    for (let year = Math.ceil(xMin / 5) * 5; year <= xMax; year += 5) {
+    const yearRange = xMax - xMin;
+    const xGridInterval = yearRange <= 20 ? 2 : yearRange <= 40 ? 5 : 10;
+
+    for (let year = Math.ceil(xMin / xGridInterval) * xGridInterval; year <= xMax; year += xGridInterval) {
       gridGroup.append('line')
         .attr('x1', xScale(year)).attr('y1', 0)
         .attr('x2', xScale(year)).attr('y2', innerHeight)
@@ -167,7 +170,6 @@ export default function SingularityGraph(props) {
         .attr('stroke-width', 1);
     }
 
-    // Y grid
     const yTicks = yScale.ticks(5);
     yTicks.forEach(tick => {
          gridGroup.append('line')
@@ -178,16 +180,14 @@ export default function SingularityGraph(props) {
     });
 
 
-    // --- AXES ---
-
-    // X-axis labels
     const xAxisGroup = g.append('g')
       .attr('transform', `translate(0,${innerHeight})`);
 
-    for (let year = Math.ceil(xMin / 5) * 5; year <= xMax; year += 5) {
+    const xLabelInterval = yearRange <= 20 ? 2 : yearRange <= 40 ? 5 : 10;
+    for (let year = Math.ceil(xMin / xLabelInterval) * xLabelInterval; year <= xMax; year += xLabelInterval) {
       xAxisGroup.append('text')
         .attr('x', xScale(year))
-        .attr('y', 25)
+        .attr('y', 20)
         .attr('text-anchor', 'middle')
         .attr('fill', 'var(--color-text-muted)')
         .attr('font-size', '11px')
@@ -256,7 +256,6 @@ export default function SingularityGraph(props) {
 
 
     // Milestones
-    const singularityYear = getSingularityYear(tl.asiYear);
     const allMilestones = [...currentMilestones, { year: singularityYear, label: 'Singularity', color: '#ec4899', isSingularity: true }];
 
     // Helper to find Y on curve
@@ -324,8 +323,8 @@ export default function SingularityGraph(props) {
   }
 
   return (
-    <div class="w-full h-full min-h-[400px] relative overflow-hidden rounded-2xl bg-[#0a0a12]/50 border border-white/5 backdrop-blur-sm shadow-2xl">
-       <svg ref={svgRef} class="w-full h-full block"></svg>
+    <div class="graph-container">
+      <svg ref={svgRef}></svg>
     </div>
   );
 }

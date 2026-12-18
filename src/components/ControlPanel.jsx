@@ -2,12 +2,12 @@ import { For, createSignal } from 'solid-js';
 import { LEVERS, LEVER_CATEGORIES, SCENARIOS } from '../data/content';
 
 export default function ControlPanel(props) {
-  const [activeTab, setActiveTab] = createSignal('parameters'); // 'parameters' or 'scenarios'
+  const [activeTab, setActiveTab] = createSignal('parameters');
 
-  function getLeverValueClass(value) {
-    if (value > 0) return 'text-green-500 font-bold';
-    if (value < 0) return 'text-red-500 font-bold';
-    return 'text-slate-400';
+  function getLeverValueStyle(value) {
+    if (value > 0) return { color: '#c8ff00', fontWeight: '700' };
+    if (value < 0) return { color: '#ef4444', fontWeight: '700' };
+    return { color: '#737373' };
   }
 
   function formatLeverValue(value) {
@@ -24,62 +24,43 @@ export default function ControlPanel(props) {
   };
 
   return (
-    <div class="h-full flex flex-col bg-[#05050a]/95 border-l border-white/10 backdrop-blur-md">
-      {/* Mobile/Tablet Tabs */}
-      <div class="flex border-b border-white/10 p-2 md:hidden">
+    <div class="control-panel">
+      <div class="control-tabs">
         <button 
-          class={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${activeTab() === 'parameters' ? 'bg-white/10 text-white' : 'text-slate-400'}`}
+          class={`control-tab ${activeTab() === 'parameters' ? 'active' : ''}`}
           onClick={() => setActiveTab('parameters')}
         >
           Parameters
         </button>
         <button 
-          class={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${activeTab() === 'scenarios' ? 'bg-white/10 text-white' : 'text-slate-400'}`}
+          class={`control-tab ${activeTab() === 'scenarios' ? 'active' : ''}`}
           onClick={() => setActiveTab('scenarios')}
         >
           Scenarios
         </button>
       </div>
 
-      <div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-6">
-        
-        {/* Header with Reset */}
-        <div class="flex justify-between items-center mb-2">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">
-            Control Center
-          </h2>
-          <button 
-            onClick={props.resetLevers}
-            class="px-3 py-1 text-xs bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-colors text-slate-300"
-          >
-            ↺ Reset All
+      <div class="control-content">
+        <div class="control-header">
+          <span class="control-title">Control Center</span>
+          <button class="reset-btn" onClick={props.resetLevers}>
+            ↺ Reset
           </button>
         </div>
 
-        {/* Scenarios Section (Visible on Desktop or when tab is active) */}
-        <div class={`space-y-3 ${(activeTab() === 'scenarios' || 'md:block') ? 'block' : 'hidden md:block'}`}>
-          <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">Scenarios</h3>
-          <div class="grid grid-cols-1 gap-2">
+        <div class={`section ${activeTab() === 'scenarios' ? '' : 'section-hidden'}`}>
+          <div class="section-label">Scenarios</div>
+          <div class="scenarios-list">
             <For each={Object.values(SCENARIOS)}>
               {(s) => (
                 <button
-                  class={`w-full text-left p-3 rounded-xl border transition-all duration-200 group relative overflow-hidden
-                    ${props.selectedScenario === s.id 
-                      ? 'bg-gradient-to-br from-cyan-500/10 to-purple-500/10 border-cyan-500/30 shadow-[0_0_15px_rgba(0,240,255,0.1)]' 
-                      : 'bg-white/5 border-white/5 hover:bg-white/10 hover:border-white/10'
-                    }`}
+                  class={`scenario-btn ${props.selectedScenario === s.id ? 'active' : ''}`}
                   onClick={() => props.onSelectScenario(s)}
                 >
-                  <div class="flex items-center gap-3 relative z-10">
-                    <span class="text-xl">{s.icon}</span>
-                    <div>
-                      <div class={`text-sm font-bold ${props.selectedScenario === s.id ? 'text-cyan-400' : 'text-slate-200'}`}>
-                        {s.title}
-                      </div>
-                      <div class="text-[10px] text-slate-400 leading-tight mt-0.5">
-                        {s.description.substring(0, 60)}...
-                      </div>
-                    </div>
+                  <span class="scenario-icon">{s.icon}</span>
+                  <div class="scenario-info">
+                    <div class="scenario-title">{s.title}</div>
+                    <div class="scenario-desc">{s.description.substring(0, 50)}...</div>
                   </div>
                 </button>
               )}
@@ -87,31 +68,26 @@ export default function ControlPanel(props) {
           </div>
         </div>
 
-        {/* Parameters Section */}
-        <div class={`space-y-6 ${(activeTab() === 'parameters' || 'md:block') ? 'block' : 'hidden md:block'}`}>
-          <div class="h-px bg-white/10 w-full hidden md:block"></div>
-          
+        <div class={`section ${activeTab() === 'parameters' ? '' : 'section-hidden'}`}>
           <For each={Object.entries(leversByCategory())}>
             {([categoryId, categoryLevers]) => (
-              <div class="space-y-3">
-                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest" style={{ color: LEVER_CATEGORIES[categoryId].color }}>
+              <div class="lever-group">
+                <div class="lever-category" style={{ color: LEVER_CATEGORIES[categoryId].color }}>
                   <span>{LEVER_CATEGORIES[categoryId].icon}</span>
                   <span>{LEVER_CATEGORIES[categoryId].label}</span>
                 </div>
                 
-                <div class="space-y-4 bg-white/5 rounded-xl p-3 border border-white/5">
+                <div class="lever-list">
                   <For each={categoryLevers}>
                     {(lever) => (
-                      <div class="group">
-                        <div class="flex justify-between items-center mb-1.5">
-                          <label class="text-xs font-medium text-slate-300 group-hover:text-white transition-colors">
-                            {lever.label}
-                          </label>
-                          <span class={`text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/30 ${getLeverValueClass(props.levers[lever.id])}`}>
+                      <div class="lever-item">
+                        <div class="lever-header">
+                          <label class="lever-label">{lever.label}</label>
+                          <span class="lever-value" style={getLeverValueStyle(props.levers[lever.id])}>
                             {formatLeverValue(props.levers[lever.id])}
                           </span>
                         </div>
-                        <div class="relative h-6 flex items-center">
+                        <div class="slider-track">
                           <input
                             type="range"
                             min={lever.min}
@@ -119,20 +95,10 @@ export default function ControlPanel(props) {
                             step="1"
                             value={props.levers[lever.id]}
                             onInput={(e) => props.onUpdateLever(lever.id, e.target.value)}
-                            class="w-full absolute z-20 opacity-0 cursor-pointer h-full"
+                            class="slider-input"
                           />
-                          {/* Custom Slider Track */}
-                          <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden relative z-10">
-                            <div 
-                              class="h-full bg-gradient-to-r from-cyan-500 to-purple-500"
-                              style={{ width: `${((props.levers[lever.id] - lever.min) / (lever.max - lever.min)) * 100}%` }}
-                            ></div>
-                          </div>
-                          {/* Custom Thumb (Visual only, aligned via CSS later or just rely on native for now with better styling) */}
-                          <div 
-                            class="absolute h-3 w-3 bg-white rounded-full shadow-[0_0_10px_rgba(255,255,255,0.5)] pointer-events-none z-10 transition-all duration-75"
-                            style={{ left: `calc(${((props.levers[lever.id] - lever.min) / (lever.max - lever.min)) * 100}% - 6px)` }}
-                          ></div>
+                          <div class="slider-fill" style={{ width: `${((props.levers[lever.id] - lever.min) / (lever.max - lever.min)) * 100}%` }}></div>
+                          <div class="slider-thumb" style={{ left: `calc(${((props.levers[lever.id] - lever.min) / (lever.max - lever.min)) * 100}% - 8px)` }}></div>
                         </div>
                       </div>
                     )}
@@ -142,7 +108,6 @@ export default function ControlPanel(props) {
             )}
           </For>
         </div>
-
       </div>
     </div>
   );
